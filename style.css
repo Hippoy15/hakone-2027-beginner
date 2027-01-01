@@ -718,3 +718,6 @@ footer { border-top-color: #b9cec7; padding-bottom: 34px; }
 .return-box.u-waseda .return-tag, .return-box.u-waseda h3 { color: var(--c); }
 .return-box.u-waseda .gapline-bar .in { background: var(--c); }
 .return-box.u-waseda .gapline-bar .out { border-color: var(--b); }
+
+/* メニューは言葉の切れ目（<wbr>）でだけ改行する */
+.top nav a { word-break: keep-all; }
