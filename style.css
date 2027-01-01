@@ -694,7 +694,7 @@ footer { border-top-color: #b9cec7; padding-bottom: 34px; }
 .team.a, .reserve-a { --c: #217a35; --t: #e9f7e6; --b: #bfe2b8; --s1: #4db848; }
 .team.k, .reserve-k { --c: #9a2467; --t: #fbe9f2; --b: #e8bdd3; --s1: #a8276f; --s2: #1f1a1d; }
 .u-chuo { --c: #b8141f; --t: #fdeeee; --b: #ecc4c6; --s1: #d7111f; }
-.u-juntendo { --c: #b8141f; --t: #fff; --b: #ecc4c6; --s1: #d7111f; --s2: #fff; --s3: #d7111f; }
+.u-juntendo { --c: #b8141f; --t: #fff5f3; --b: #ecc4c6; --s1: #fff; --s2: #d7111f; --s3: #fff; }
 .u-komazawa { --c: #6b4c9a; --t: #f3eefa; --b: #d6c9ea; --s1: #a78bd0; }
 .reserve-s, .u-soka { --c: #1f4fa3; --t: #f1f3fb; --b: #c6cfe6; --s1: #d7111f; --s2: #1f4fa3; --s3: #d7111f; }
 .u-josai { --c: #7d6000; --t: #fdf6d8; --b: #e8d68c; --s1: #f5c800; }
