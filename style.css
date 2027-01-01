@@ -721,3 +721,129 @@ footer { border-top-color: #b9cec7; padding-bottom: 34px; }
 
 /* メニューは言葉の切れ目（<wbr>）でだけ改行する */
 .top nav a { word-break: keep-all; }
+
+/* =====================================================================
+   枠を減らし、章の色を1色にそろえる
+   基本色＝深い青緑（--m）、強調＝橙茶（--ac）、大学の説明だけ襷の色。
+   枠を残すのは「大学カード」「押せるもの」だけ。ほかは余白と細い線で区切る。
+   ===================================================================== */
+:root {
+  --m: #1f4e5a; --mt: #edf4f5; --ml: #d3e0e2;
+  --ac: #a04a18; --act: #fdf3e9;
+  --ink: #1b2b30; --sub: #53646a; --line: #d9e2e4;
+  --bg: #fff; --soft: #f1f5f6; --brand: #1f4e5a; --accent: #a04a18;
+}
+#rules, #teams, #course, #tv, #terms { --chapter-color: var(--m); --chapter-tint: var(--mt); --chapter-border: var(--ml); }
+
+/* --- 色を1色に --- */
+a { color: var(--m); text-decoration-color: #8fb0b6; }
+.top { border-bottom-color: var(--ml); box-shadow: 0 2px 8px #1f4e5a14; }
+.top nav a { color: #3a5258; }
+.top nav a[aria-current="location"] { background: var(--mt); color: var(--m); box-shadow: inset 0 -3px var(--m); }
+@media (hover: hover) { .top nav a:hover { color: var(--m); } }
+.hero h1, .facts dd, .facts dt, .glance h2, .glance li::marker,
+.day-card h3, .day-card b, .day-card:nth-child(2) h3, .day-card:nth-child(2) b,
+.defs.two dt, .defs.two > div:nth-child(2) dt, .defs.two > div:last-child dt,
+.mountain h3, .mountain .case b, .mountain-pair small, .mountain-pair strong, .mountain-key,
+.day-lead, .leg-no, .leg .leg-detail-copy h5, .course-index p,
+.pace b, .gap thead, .gap thead th, .gap td:last-child, .catchup h3, .radio-list li::marker, .videos time,
+#tv .radio-reasons-title, .strategy-box h3, .strategy-box h4, .strategy-steps b, .strategy-reasons dt,
+.diagram-title, .seed span:first-child, .seed span:nth-child(2), .vs-col.real .vs-head, .example .answer b, .closing h2 { color: var(--m); }
+.lead { color: var(--ink); }
+.hero-date, .pointer b, .leg.key .leg-no, .key-label, .gap tr:nth-child(5) td:last-child { color: var(--ac); }
+.bar, .wait .trk i, .srow .mk { background: #5c8791; }
+.gap tr:nth-child(5) .bar, .srow.joint .mk { background: var(--ac); }
+.button, .expert .button, .radio-live { background: var(--m); }
+.button:hover { background: #143a44; }
+summary { background: var(--mt); color: var(--m); border: 0; }
+.tabs { background: var(--mt); border-color: var(--ml); }
+.tabs button { background: transparent; color: var(--m); }
+.tabs button[aria-pressed="true"] { background: var(--m); }
+.tabs button[aria-pressed="true"] small { color: #dbe9ec; }
+.course-index a { background: var(--mt); border: 0; color: var(--m); }
+.course-index a:hover, .course-index a:focus-visible { background: #dce9eb; }
+.radio-regions a { color: var(--m); border-color: var(--ml); }
+.radio-regions a:hover, .radio-regions a:focus-visible, .videos li a:hover { background: var(--mt); }
+
+/* --- 枠を外し、余白と線で区切る --- */
+.photo { border: 0; border-radius: 0; background: none; overflow: visible; }
+.photo img { border-radius: 6px; }
+.photo figcaption, .map figcaption { background: none; border: 0; padding: 6px 0 0; }
+
+.facts { gap: 0; border-block: 1px solid var(--ml); }
+.facts div { border: 0; border-radius: 0; background: none; padding: 12px 4px; }
+.glance { background: var(--mt); border: 0; }
+
+.chapter { margin-top: 64px; }
+.chapter-head { background: none; border: 0; border-top: 4px solid var(--m); border-radius: 0; padding: 14px 0 0; margin-bottom: 20px; }
+.chapter > h3, #tv .topic-heading { background: none; border-left: 4px solid var(--m); border-radius: 0; padding: 1px 0 1px 10px; color: var(--m); margin: 40px 0 12px; font-size: 1.14rem; }
+
+.day-cards { gap: 20px; }
+.day-card, .day-card:nth-child(2) { background: none; border: 0; border-top: 2px solid var(--m); border-radius: 0; padding: 10px 0 0; }
+.defs.two { border: 0; background: none; border-radius: 0; }
+.defs.two > div, .defs.two > div:last-child { background: none; border-radius: 0; padding: 12px 0; }
+.defs.cards { gap: 0; }
+.defs.cards > div { border: 0; border-radius: 0; background: none; padding: 14px 0; }
+.defs.cards > div + div { border-top: 1px solid var(--line); }
+.defs.cards > div:first-child { padding-top: 4px; }
+
+.pointer { background: var(--act); border: 0; }
+
+/* 大学カード：外枠だけ残し、中の枠は外す */
+.team { box-shadow: none; }
+.team + .team { margin-top: 28px; }
+.team-photo figcaption { background: none; border-bottom: 0; padding-bottom: 0; }
+.team-points { border: 0; border-radius: 0; }
+.team-points div { padding: 9px 0; }
+.team .watch { background: none; border: 0; border-radius: 0; padding: 4px 0 0; }
+.race-stages { gap: 14px; }
+.race-stages li { border: 0; background: var(--t); }
+.race-stages li:not(:last-child)::after { right: -11px; }
+.team summary { border: 0; }
+
+.strategy-box { background: none; border: 0; border-top: 2px solid var(--m); border-radius: 0; padding: 14px 0 0; margin: 44px 0 0; }
+.strategy-rule { background: var(--mt); }
+.reserve-list > div { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.return-box.u-waseda { border: 0; margin-top: 36px; }
+.others li[class^="u-"] { background: none; border: 0; border-radius: 0; padding-block: 4px; }
+.others { gap: 16px; }
+
+.mountain { background: none; border: 0; border-radius: 0; padding: 12px 0 0; }
+.mountain-pair { gap: 20px; }
+.mountain-pair > div { border: 0; border-top: 2px solid var(--ml); border-radius: 0; background: none; padding: 10px 0 0; align-content: start; }
+.mountain .case { border-top-color: var(--line); }
+.map { border: 0; border-radius: 0; background: none; margin-top: 28px; }
+
+.legs { gap: 0; }
+.leg, .leg.key { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.leg .leg-overview, .leg.key .leg-overview { padding: 16px 0; }
+.leg .leg-expand-label, .leg.key .leg-expand-label { background: none; padding: 0 0 0 calc(3rem + 8px); color: var(--m); font-weight: 600; }
+.leg .leg-detail-copy { border-top: 0; padding: 0 0 20px; }
+.leg .leg-athletes { background: var(--mt); }
+.day-note { background: var(--act); border: 0; }
+.day-note b { color: var(--ac); }
+.tip { background: var(--mt); border: 0; margin-top: 24px; }
+
+.pace { border-block: 1px solid var(--ml); gap: 0; }
+.pace div { background: none; border: 0; border-radius: 0; }
+.gap-box { border: 0; border-radius: 0; padding: 0; background: none; }
+.gap tbody tr:nth-child(odd) { background: none; }
+.catchup { background: var(--mt); border: 0; margin-top: 28px; }
+.gap-equation > div { border: 0; }
+.gap-equation .gap-answer { background: var(--m); color: #fff; }
+.radio, .expert { border: 0; border-radius: 0; background: none; padding: 0; }
+.videos { border: 0; border-radius: 0; background: none; }
+.videos a { padding: 12px 0; }
+
+.diagram { background: var(--mt); border-radius: 6px; padding: 14px; }
+.seed { background: var(--soft); }
+.seed span:first-child { background: #dce9eb; }
+.vs-col, .vs-col.real { border: 0; }
+.vs-col.real { background: #d5e5e8; }
+.example { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; padding: 14px 0 0; margin-top: 18px; }
+.example .answer { background: var(--mt); border: 0; }
+.closing { background: none; border: 0; border-top: 4px solid var(--m); border-radius: 0; padding: 20px 0 0; margin-top: 64px; }
+.sources { background: none; border: 0; padding: 0; margin-top: 36px; }
+footer { border-top-color: var(--line); }
+.leg .leg-overview::after { display: none; }
+.others li.u-juntendo::before { border-left: 1px solid var(--b); }
