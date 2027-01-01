@@ -689,28 +689,30 @@ footer { border-top-color: #b9cec7; padding-bottom: 34px; }
 #terms .terms dt { font-size: 1.1rem; margin-bottom: 6px; }
 
 /* ---- 襷の色：大学ごとの説明はその大学の襷の色でそろえる ----
-   --c 文字色 / --t 背景 / --b 枠線 / --s1〜--s3 襷の帯（1色の襷は --s1 のみ） */
+   --c 文字色 / --t 背景 / --b 枠線 / --s1〜--s3 襷の帯（1色の襷は --s1 のみ。幅や本数が違う襷は --sash） */
 .team.w, .reserve-w, .u-waseda { --c: #8b1d3a; --t: #f8e9ed; --b: #e3bfca; --s1: #8b1d3a; }
 .team.a, .reserve-a { --c: #217a35; --t: #e9f7e6; --b: #bfe2b8; --s1: #4db848; }
-.team.k, .reserve-k { --c: #9a2467; --t: #fbe9f2; --b: #e8bdd3; --s1: #a8276f; --s2: #1f1a1d; }
+.team.k, .reserve-k { --c: #8a2474; --t: #f9eaf6; --b: #e2bfdb;
+  --sash: linear-gradient(90deg, #1f1a1d 2px, #a0308e 2px calc(100% - 2px), #1f1a1d calc(100% - 2px));
+  --sash-top: linear-gradient(#1f1a1d 2px, #a0308e 2px calc(100% - 2px), #1f1a1d calc(100% - 2px)); }
 .u-chuo { --c: #b8141f; --t: #fdeeee; --b: #ecc4c6; --s1: #d7111f; }
 .u-juntendo { --c: #b8141f; --t: #fff5f3; --b: #ecc4c6; --s1: #fff; --s2: #d7111f; --s3: #fff; }
 .u-komazawa { --c: #6b4c9a; --t: #f3eefa; --b: #d6c9ea; --s1: #a78bd0; }
-.reserve-s, .u-soka { --c: #1f4fa3; --t: #f1f3fb; --b: #c6cfe6; --s1: #d7111f; --s2: #1f4fa3; --s3: #d7111f; }
+.reserve-s, .u-soka { --c: #1f4fa3; --t: #f1f3fb; --b: #c6cfe6; --sash: linear-gradient(90deg, #d7111f 25%, #1f4fa3 25% 50%, #d7111f 50% 75%, #1f4fa3 75%); }
 .u-josai { --c: #7d6000; --t: #fdf6d8; --b: #e8d68c; --s1: #f5c800; }
-.u-teikyo { --c: #b8141f; --t: #f4f4f5; --b: #d3d4d8; --s1: #d7111f; --s2: #b9bcc2; --s3: #d7111f; }
+.u-teikyo { --c: #b8141f; --t: #f4f4f5; --b: #d3d4d8; --sash: linear-gradient(90deg, #d7111f 2px, #c9ced6 2px calc(100% - 2px), #d7111f calc(100% - 2px)); }
 
 .others li[class^="u-"], .reserve-list > div { position: relative; overflow: hidden; border: 1px solid var(--b); padding-left: 22px; }
 .others li[class^="u-"] { background: var(--t); }
 .others li[class^="u-"] strong, .reserve-list dt { color: var(--c); }
 .others li[class^="u-"]::before, .reserve-list > div::before {
   content: ""; position: absolute; inset: 0 auto 0 0; width: 12px; border-right: 1px solid var(--b);
-  background: linear-gradient(90deg, var(--s1) 33.3%, var(--s2, var(--s1)) 33.3% 66.6%, var(--s3, var(--s2, var(--s1))) 66.6%);
+  background: var(--sash, linear-gradient(90deg, var(--s1) 33.3%, var(--s2, var(--s1)) 33.3% 66.6%, var(--s3, var(--s2, var(--s1))) 66.6%));
 }
 .team { border-top: 0; }
 .team::before {
   content: ""; display: block; height: 9px;
-  background: linear-gradient(var(--s1) 60%, var(--s2, var(--s1)) 60%);
+  background: var(--sash-top, var(--s1));
 }
 .return-box.u-waseda { background: var(--t); border-color: var(--b); border-left-color: var(--c); }
 .return-box.u-waseda .return-tag, .return-box.u-waseda h3 { color: var(--c); }
